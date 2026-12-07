@@ -81,16 +81,19 @@ app.use((req, res, next) => {
 // 2. CORS
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173').split(',').map(s=>s.trim());
 if (process.env.RAILWAY_PUBLIC_DOMAIN) allowedOrigins.push(`https://${process.env.RAILWAY_PUBLIC_DOMAIN}`);
-app.use(cors({
+app.use(cors((req, callback) => {
+  const self = `${req.protocol}://${req.get('host')}`;
+  callback(null, {
   origin: (origin, cb) => {
     // Permitir peticiones sin origin (Postman, Railway health checks, etc.)
-    if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+    if (!origin || origin === self || allowedOrigins.includes(origin)) return cb(null, true);
     cb(new Error('Origen no permitido por CORS'));
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Data-Signature', 'X-CSRF-Token'],
   exposedHeaders: ['Content-Disposition'],
+  });
 }));
 
 // 3. PARSERS
