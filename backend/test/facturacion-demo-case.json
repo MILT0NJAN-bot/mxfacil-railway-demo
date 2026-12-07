@@ -1,0 +1,31 @@
+{
+  "id": "CFDI-DEMO-2026-11-19",
+  "date": "19 de noviembre de 2026",
+  "password": "CompraPrueba!2026",
+  "apiPort": 3009,
+  "uiPort": 5179,
+  "company": {"rfc":"CFA260101AB1","nombre":"COMERCIO FACIL DEMOSTRACION","regimen":"601","cp":"06010","uso":"G03"},
+  "buyer": {"rfc":"AVD260101CD2","nombre":"ABARROTES DEL VALLE DEMO","regimen":"601","cp":"72000","uso":"G03"},
+  "suppliers": [
+    {"id":1,"userId":4,"email":"vendedor@example.test","rfc":"PEMR900101AB1","nombre":"RAUL PEREZ MENDOZA DEMO","regimen":"612","cp":"72000","uso":"G03","series":"DEMO-R"},
+    {"id":2,"userId":5,"email":"otro-vendedor@example.test","rfc":"LOSG850315CD2","nombre":"GABRIEL LOPEZ SOTO DEMO","regimen":"612","cp":"72000","uso":"G03","series":"DEMO-G"}
+  ],
+  "users": [
+    {"id":1,"email":"cliente@example.test","name":"Comprador Abarrotes Demo","role":"cliente"},
+    {"id":2,"email":"otra@example.test","name":"Comprador Ajeno Demo","role":"cliente"},
+    {"id":3,"email":"admin@example.test","name":"Administracion Comercio Facil Demo","role":"admin"},
+    {"id":4,"email":"vendedor@example.test","name":"Raul Perez Mendoza Demo","role":"vendedor"},
+    {"id":5,"email":"otro-vendedor@example.test","name":"Gabriel Lopez Soto Demo","role":"vendedor"}
+  ],
+  "products": [
+    {"id":1,"supplierId":1,"name":"Rastrillo de jardin DEMO","category":"Herramientas DEMO","base":"100.00","publicNet":"102.00","iva":"16.32","gross":"118.32","productKey":"27112003","unitKey":"H87","tax":"IVA16","pack":"Pieza"},
+    {"id":2,"supplierId":2,"name":"Frijoles shackamaxon negro DEMO","category":"Legumbres DEMO","base":"200.00","publicNet":"204.00","iva":"0.00","gross":"204.00","productKey":"50401808","unitKey":"H87","tax":"IVA0","pack":"Bolsa de demostracion"}
+  ],
+  "orders": [
+    {"id":1,"title":"Compra multivendedor pagada","paid":true,"items":[{"producto_id":1,"cantidad":2},{"producto_id":2,"cantidad":1}],"subtotal":"408.00","iva":"32.64","total":"440.64","supplier1Total":"236.64","supplier2Total":"204.00","commission1":"4.64","commission2":"4.64"},
+    {"id":2,"title":"Venta a credito PPD","paid":false,"items":[{"producto_id":1,"cantidad":1}],"subtotal":"102.00","iva":"16.32","total":"118.32","installment":"59.16"},
+    {"id":3,"title":"Venta para devolucion total","paid":true,"items":[{"producto_id":1,"cantidad":1}],"subtotal":"102.00","iva":"16.32","total":"118.32"}
+  ],
+  "commissionConcept": {"clave_producto":"80141601","clave_unidad":"E48","tratamiento":"IVA16"},
+  "pending": ["Retenciones de plataforma","Factura global","Devoluciones parciales"]
+}

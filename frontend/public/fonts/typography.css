@@ -1,0 +1,76 @@
+@font-face {
+  font-family: DINDOT;
+  src: url("./dindot/DINDOT-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: DINDOT;
+  src: url("./dindot/DINDOT-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: DINDOT;
+  src: url("./dindot/DINDOT-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: DINDOT;
+  src: url("./dindot/DINDOT-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: DINDOT;
+  src: url("./dindot/DINDOT-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: DINDOT;
+  src: url("./dindot/DINDOT-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: DINDOT;
+  src: url("./dindot/DINDOT-SemiBoldItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: DINDOT;
+  src: url("./dindot/DINDOT-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --font-ui: DINDOT, sans-serif;
+  font-family: var(--font-ui);
+}
+
+button, input, select, textarea, optgroup, option, code, pre, kbd, samp {
+  font-family: inherit;
+}
+
+::file-selector-button {
+  font-family: inherit;
+}

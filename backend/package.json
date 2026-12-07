@@ -1,0 +1,52 @@
+{
+  "name": "mxfacil-backend",
+  "version": "2.0.0",
+  "description": "Backend API seguro para Comercio Fácil México",
+  "main": "src/server.js",
+  "scripts": {
+    "test:facturacion": "node --test test/facturacion*.test.js",
+    "facturacion:worker": "node scripts/facturacion-worker.js",
+    "facturacion:validar-sandbox": "node scripts/validar-sandbox-facturapi.js",
+    "facturacion:demo": "node scripts/demo-facturacion.js",
+    "facturacion:demo:verificar": "node test/verificar-demo-facturacion.js",
+    "test": "node --test test/*.test.js",
+    "test:checkout": "node --test test/checkout.test.js",
+    "test:pro": "node --test test/membresia.test.js",
+    "test:resenas": "node --test test/resenas.test.js",
+    "demo:pro": "node scripts/demo-pro.js",
+    "audit:serve": "node test/serve-local.js",
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.0",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mercadopago": "^2.12.1",
+    "multer": "^2.1.1",
+    "mysql2": "^3.9.0",
+    "otplib": "^12.0.1",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "qrcode": "^1.5.4",
+    "saxes": "^6.0.0",
+    "stripe": "^22.1.1",
+    "xss": "^1.0.15"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "overrides": {
+    "mercadopago": {
+      "uuid": "11.1.1"
+    }
+  }
+}

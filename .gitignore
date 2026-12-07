@@ -1,0 +1,12 @@
+/node_modules
+/dist
+/frontend/.env
+/backend/.env
+/.env.local
+/.claude
+/backend/node_modules
+/frontend/node_modules
+/.audit/
+**/.env.*
+!**/.env.example
+output/
